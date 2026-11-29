@@ -335,7 +335,11 @@ for($i = 0; $i < $N; ++$i) {
 	open F, "| /usr/bin/rsync $opt -vtuO --chmod=D775,F664 --files-from=- '$ENV{OSGEO4W_REP}' '$ENV{MASTER_SCP}'";
 	print F "acceptable.lst\n";
 	for my $file (sort keys %files) {
-		print F "$file\n";
+		if(-f $file) {
+			print F "$file\n";
+		} else {
+			warn "File $file does not exists - skipping\n";
+		}
 	}
 	last if close F;
 	warn "Update of files failed: $!";
