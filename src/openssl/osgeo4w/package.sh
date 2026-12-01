@@ -1,5 +1,5 @@
 export P=openssl
-export V=3.5.9
+export V=3.5.10
 export B=next
 export MAINTAINER=JuergenFischer
 export BUILDDEPENDS=none
