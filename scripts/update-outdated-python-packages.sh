@@ -1,15 +1,26 @@
 #!/bin/bash
 
+export OSGEO4W_SKIP_VS_UPDATE=1 OSGEO4W_SKIP_DBGHELP_CHECK=1
+
 set -e
 
-while getopts "hr:c" arg; do
+while getopts "lhr:c" arg; do
 	case $arg in
 	h)
-		echo "usage: $0 {-h|-r repository|c}"
+		echo "usage: $0 {-h|-r repository|-c|-l}"
 		exit 0
 		;;
 	r)
 		echo OSGEO4W_REP=$(cygpath -a $OPTARG)
+		;;
+	l)
+		if [ -f .outdated.dir ]; then
+			cygstart $(<.outdated.dir)/osgeo4w.bat
+			exit $?
+		else
+			echo "no existing build directory found"
+			exit 1
+		fi
 		;;
 	c)
 		echo Cleaning
