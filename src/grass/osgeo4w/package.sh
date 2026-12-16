@@ -1,8 +1,8 @@
 export P=grass
-export V=8.5.0
+export V=8.6.0
 export B=next
 export MAINTAINER=JuergenFischer
-export BUILDDEPENDS="gdal-devel proj-devel geos-devel netcdf-devel libjpeg-turbo-devel libpq-devel libpng-devel libtiff-devel sqlite3-devel zstd-devel python3-ply python3-core python3-six python3-pywin32 python3-wxpython liblas-devel cairo-devel freetype-devel"
+export BUILDDEPENDS="gdal-devel proj-devel geos-devel netcdf-devel libjpeg-turbo-devel libpq-devel libpng-devel libtiff-devel sqlite3-devel zstd-devel python3-core python3-six python3-pywin32 python3-wxpython liblas-devel cairo-devel freetype-devel"
 export PACKAGES="grass"
 
 REPO=https://github.com/OSGeo/grass
@@ -20,10 +20,6 @@ MM=${MM//./}
 
 [ -f $p.tar.gz ] || wget -O $p.tar.gz $REPO/archive/refs/tags/$V.tar.gz
 [ -f ../$p/configure ] || tar -C .. -xzf $p.tar.gz
-[ -f ../$p/patched ] || {
-	patch -d ../$p -p1 --dry-run <patch
-	patch -d ../$p -p1 <patch >../$p/patched
-}
 
 export R=$OSGEO4W_REP/x86_64/release/$P
 mkdir -p $R
@@ -122,17 +118,17 @@ cp ../$p/mswindows/osgeo4w/package/$P-$V-1.tar.bz2 $R/$P-$V-$B.tar.bz2
 cp ../$p/COPYING $R/$P-$V-$B.txt
 
 cat <<EOF >$R/setup.hint
-sdesc: "GRASS GIS ${V%.*}"
-ldesc: "Geographic Resources Analysis Support System (GRASS GIS ${V%.*})"
+sdesc: "GRASS ${V%.*}"
+ldesc: "Geographic Resources Analysis Support System (GRASS ${V%.*})"
 category: Desktop
-requires: liblas $RUNTIMEDEPENDS avce00 gpsbabel proj python3-gdal python3-matplotlib libpng libtiff python3-wxpython python3-pillow python3-pip python3-ply python3-pyopengl python3-psycopg2 python3-six zstd python3-pywin32 gs netcdf wxwidgets grass8
+requires: liblas $RUNTIMEDEPENDS avce00 gpsbabel proj python3-gdal python3-matplotlib libpng libtiff python3-wxpython python3-pillow python3-pip python3-pyopengl python3-psycopg2 python3-six zstd python3-pywin32 gs netcdf wxwidgets grass8 python3-jupyter
 maintainer: $MAINTAINER
 EOF
 
 mkdir -p $OSGEO4W_REP/x86_64/release/grass{7,8}
 
 cat <<EOF >$OSGEO4W_REP/x86_64/release/grass7/setup.hint
-sdesc: "GRASS GIS (transitional package)"
+sdesc: "GRASS (transitional package)"
 ldesc: "Geographic Resources Analysis Support System (transitional package)"
 category: _obsolete
 requires: grass
@@ -142,6 +138,6 @@ EOF
 
 appendversions $R/setup.hint
 
-tar -C .. -cjf $R/$P-$V-$B-src.tar.bz2 osgeo4w/package.sh osgeo4w/patch
+tar -C .. -cjf $R/$P-$V-$B-src.tar.bz2 osgeo4w/package.sh
 
 endlog
