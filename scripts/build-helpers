@@ -292,22 +292,23 @@ vs2022env() {
 			fi
 
 			$OSGEO4W_SCRIPTS/winsdksetup-$linkid.exe /features OptionId.WindowsDesktopDebuggers /q /norestart
-		else
-			local v=$(fileversion "$dhd")
-
-			case $v in
-			10.0.19041.*)
-				;;
-			*)
-				log Replacing $dhd $v
-				curl -o /tmp/qgis.tar.bz2 http://download.osgeo.org/osgeo4w/v2/x86_64/release/qgis/qgis-ltr/qgis-ltr-3.34.5-1.tar.bz2
-				tar -C "${dhd%/*}" -xjvf /tmp/qgis.tar.bz2 --xform "s,.*/,," apps/qgis-ltr/dbghelp.dll apps/qgis-ltr/symsrv.dll
-				rm /tmp/qgis.tar.bz2
-				;;
-			esac
 		fi
 
+		local v=$(fileversion "$dhd")
+
+		case $v in
+		10.0.19041.*)
+			;;
+		*)
+			log "Replacing $dhd $v"
+			curl -o /tmp/qgis.tar.bz2 http://download.osgeo.org/osgeo4w/v2/x86_64/release/qgis/qgis-ltr/qgis-ltr-3.34.5-1.tar.bz2
+			tar -C "${dhd%/*}" -xjvf /tmp/qgis.tar.bz2 --xform "s,.*/,," apps/qgis-ltr/dbghelp.dll apps/qgis-ltr/symsrv.dll
+			rm /tmp/qgis.tar.bz2
+			;;
+		esac
+
 		log "$dhd: $(fileversion "$dhd")"
+		[ -f "$dhd" ]
 	fi
 
 	export VSLANG=1033
