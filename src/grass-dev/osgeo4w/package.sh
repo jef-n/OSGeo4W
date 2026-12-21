@@ -146,20 +146,18 @@ pacman --noconfirm -Syu --needed \
 	dos2unix \
 	tar \
 	git \
-	mingw-w64-x86_64-pkg-config \
-	mingw-w64-x86_64-gcc \
-	mingw-w64-x86_64-ccache \
-	mingw-w64-x86_64-zlib \
-	mingw-w64-x86_64-libiconv \
-	mingw-w64-x86_64-bzip2 \
-	mingw-w64-x86_64-gettext \
-	mingw-w64-x86_64-libsystre \
-	mingw-w64-x86_64-libwinpthread-git \
-	mingw-w64-x86_64-readline
-
-pacman --noconfirm -U --needed \
-	https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-fftw-3.3.11-2-any.pkg.tar.zst \
-	https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-openblas-0.3.34-1-any.pkg.tar.zst
+	mingw-w64-ucrt-x86_64-pkg-config \
+	mingw-w64-ucrt-x86_64-gcc \
+	mingw-w64-ucrt-x86_64-ccache \
+	mingw-w64-ucrt-x86_64-zlib \
+	mingw-w64-ucrt-x86_64-libiconv \
+	mingw-w64-ucrt-x86_64-bzip2 \
+	mingw-w64-ucrt-x86_64-gettext \
+	mingw-w64-ucrt-x86_64-libsystre \
+	mingw-w64-ucrt-x86_64-libwinpthread-git \
+	mingw-w64-ucrt-x86_64-fftw \
+	mingw-w64-ucrt-x86_64-openblas \
+	mingw-w64-ucrt-x86_64-readline
 
 cd ../grass
 
