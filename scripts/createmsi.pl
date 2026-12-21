@@ -109,15 +109,6 @@ if(defined $background) {
 	$background = "";
 }
 
-if(defined $arpicon) {
-	die "arpicon $arpicon not found" unless -r $arpicon;
-	$arpicon = `cygpath -am '$arpicon'`;
-	chomp $arpicon;
-	$arpicon = '<Icon Id="icon.ico" SourceFile="' . $arpicon . '" /> <Property Id="ARPPRODUCTICON" Value="icon.ico" />';
-} else {
-	$arpicon = "";
-}
-
 pod2usage(1) if $help;
 
 my $wgetopt = $verbose ? "" : "-nv";
@@ -724,6 +715,14 @@ EOF
 	$fn--;
 }
 
+if(defined $arpicon) {
+	die "arpicon $arpicon not found" unless -r $arpicon;
+	$arpicon = `cygpath -am '$arpicon'`;
+	chomp $arpicon;
+	$arpicon = '<Icon Id="icon.ico" SourceFile="' . $arpicon . '" /> <Property Id="ARPPRODUCTICON" Value="icon.ico" />';
+} else {
+	$arpicon = "";
+}
 
 # WixUIBannerBmp: Top banner							493 × 58
 # WixUIDialogBmp: Background bitmap used on the welcome and completion dialogs	493 × 312

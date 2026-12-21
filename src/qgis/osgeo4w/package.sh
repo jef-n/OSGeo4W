@@ -48,7 +48,7 @@ fi
 # Generate icons from svg
 cd ../osgeo4w
 cp qgis.svg ../qgis/images/icons/qgis_icon.svg
-magick convert \
+magick \
 	-background none \
 	qgis.svg \
 	-define icon:auto-resize=16,24,48,96,128,256 \
@@ -56,12 +56,12 @@ magick convert \
 	-compress zip \
 	../qgis/platform/windows/rc/qgis.ico
 for i in 16 60 512; do
-	magick convert -background none qgis.svg -size ${i}x${i} ../qgis/images/icons/qgis-icon-${i}x${i}.png
+	magick -background none qgis.svg -size ${i}x${i} ../qgis/images/icons/qgis-icon-${i}x${i}.png
 done
-magick convert -background none qgis.svg -size 1024x1024 ../qgis/images/icons/qgis-icon-macos.png
+magick -background none qgis.svg -size 1024x1024 ../qgis/images/icons/qgis-icon-macos.png
 
 for i in 8 16 22 24 36 42 48 64 72 80 96 128 192 256 512; do
-	magick convert -background none qgis.svg -size ${i}x${i} ../qgis/linux/icons/qgis-icon${i}x${i}.png
+	magick -background none qgis.svg -size ${i}x${i} ../qgis/linux/icons/qgis-icon${i}x${i}.png
 done
 cd ../qgis
 

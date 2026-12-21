@@ -22,7 +22,11 @@ for i in ${PKGS:-qgis qgis-ltr}; do
 		o="-releasename=\"$(sed -ne 's/^set(RELEASE_NAME "\(.*\)").*$/\1/ip' src/$i/qgis/CMakeLists.txt)\""
 		o="$o -banner=$PWD/src/$i/osgeo4w/qgis_msibanner.bmp"
 		o="$o -background=$PWD/src/$i/osgeo4w/qgis_msiinstaller.bmp"
-		o="$o -arpicon=$PWD/src/$i/osgeo4w/qgis.ico"
+		if [ -f "$PWD/src/$i/osgeo4w/qgis.ico" ]; then
+			o="$o -arpicon=$PWD/src/$i/osgeo4w/qgis.ico"
+		else
+			o="$o -arpicon=$PWD/tmp/unpacked/apps/$i/icons/qgis.ico"
+		fi
 	fi
 
 	[ -z "$CI" ] || echo "::group::Creating MSI for $i"
