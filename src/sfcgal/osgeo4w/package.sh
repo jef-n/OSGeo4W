@@ -1,5 +1,5 @@
 export P=sfcgal
-export V=2.3.0
+export V=2.3.1
 export B=next
 export MAINTAINER=JuergenFischer
 export BUILDDEPENDS="base boost-devel nlohmann-json-devel"
