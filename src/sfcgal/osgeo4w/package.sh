@@ -64,7 +64,7 @@ sdesc: "SFCGAL library"
 ldesc: "The SFCGAL library (including mpfr & gmp)"
 maintainer: $MAINTAINER
 category: Libs
-requires: 
+requires:
 EOF
 
 tar -C install \
